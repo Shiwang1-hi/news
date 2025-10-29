@@ -1,8 +1,7 @@
 import React from "react";
 
 const NewsCard = ({ article }) => {
-  // fallback image if no image from API
-  const fallbackImage = "https://via.placeholder.com/400x200?text=No+Image+Available";
+  const fallbackImage = "https://via.placeholder.com/400x200?text=No+Image";
 
   return (
     <div className="col-md-4 mb-4">
@@ -10,8 +9,8 @@ const NewsCard = ({ article }) => {
         <img
           src={article.image || fallbackImage}
           alt={article.title}
+          onError={(e) => (e.target.src = fallbackImage)}
           className="card-img-top"
-          onError={(e) => (e.target.src = fallbackImage)} // fallback if broken
           style={{ height: "200px", objectFit: "cover" }}
         />
         <div className="card-body d-flex flex-column">

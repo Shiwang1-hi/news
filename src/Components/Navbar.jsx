@@ -9,17 +9,21 @@ const Navbar = ({ onSearch }) => {
   };
 
   return (
-    <nav className="navbar navbar-dark bg-dark px-4 py-3">
-      <a className="navbar-brand fs-4 fw-bold text-light" href="#">📰 News Dashboard</a>
-      <form className="d-flex" onSubmit={handleSubmit}>
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+      <a className="navbar-brand fw-bold text-info" href="#">
+        NewsHub
+      </a>
+      <form className="d-flex ms-auto" onSubmit={handleSubmit}>
         <input
+          type="text"
           className="form-control me-2"
-          type="search"
           placeholder="Search news..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <button className="btn btn-primary">Search</button>
+        <button className="btn btn-outline-info" type="submit">
+          Search
+        </button>
       </form>
     </nav>
   );
